@@ -1,3 +1,9 @@
-[gd_scene format=3 uid="uid://w4fa817y2c83"]
+[gd_scene load_steps=2 format=3 uid="uid://w4fa817y2c83"]
+
+[ext_resource type="PackedScene" uid="uid://w74qcxycwm7q" path="res://prefabs/background.tscn" id="1_d7rhp"]
 
 [node name="game" type="Node2D"]
+
+[node name="Background" parent="." instance=ExtResource("1_d7rhp")]
+offset_right = 400.0
+offset_bottom = 300.0
