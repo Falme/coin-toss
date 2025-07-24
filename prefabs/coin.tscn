@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://c7vg7ojhfi65i"]
+
+[ext_resource type="Texture2D" uid="uid://c3q5332yqggy" path="res://sprites/face-coin.png" id="1_cylvi"]
+
+[node name="coin" type="Node2D"]
+
+[node name="coin_sprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_cylvi")
