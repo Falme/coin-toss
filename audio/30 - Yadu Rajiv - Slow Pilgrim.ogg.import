@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://lo47h5gree1y"
+path="res://.godot/imported/30 - Yadu Rajiv - Slow Pilgrim.ogg-4ea948e9ef99391df97e12532728701c.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/30 - Yadu Rajiv - Slow Pilgrim.ogg"
+dest_files=["res://.godot/imported/30 - Yadu Rajiv - Slow Pilgrim.ogg-4ea948e9ef99391df97e12532728701c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

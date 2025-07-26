@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://dujlfvd2s7000"]
+
+[ext_resource type="AudioStream" uid="uid://lo47h5gree1y" path="res://audio/30 - Yadu Rajiv - Slow Pilgrim.ogg" id="1_qvxes"]
+[ext_resource type="Script" path="res://scripts/ambient_song.gd" id="2_ymsfb"]
+[ext_resource type="AudioStream" uid="uid://h5vtxb3du400" path="res://audio/clap.ogg" id="3_l7nok"]
+
+[node name="ambient_song" type="AudioStreamPlayer"]
+stream = ExtResource("1_qvxes")
+volume_db = -20.0
+parameters/looping = true
+script = ExtResource("2_ymsfb")
+
+[node name="clap" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("3_l7nok")
+volume_db = -8.0

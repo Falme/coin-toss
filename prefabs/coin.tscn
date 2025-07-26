@@ -10,3 +10,10 @@ script = ExtResource("1_qy8xv")
 unique_name_in_owner = true
 texture = ExtResource("1_audmh")
 vframes = 2
+
+[node name="timer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 1.5
+one_shot = true
+
+[connection signal="timeout" from="timer" to="." method="_on_timer_timeout"]
