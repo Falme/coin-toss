@@ -7,8 +7,7 @@
 [node name="game" type="Node2D"]
 
 [node name="Background" parent="." instance=ExtResource("1_d7rhp")]
-offset_right = 400.0
-offset_bottom = 300.0
+position = Vector2(200, 150)
 
 [node name="coin" parent="." node_paths=PackedStringArray("ambient_song") instance=ExtResource("2_ewqpg")]
 position = Vector2(202, 217)
