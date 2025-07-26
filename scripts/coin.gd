@@ -8,13 +8,16 @@ extends Node2D
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("Action"):
-		toss()
+		toss(coin_sprite)
 
-func toss() -> void:
-	coin_sprite.frame = randi()%2
+func toss(_sprite : Sprite2D) -> void:
+	_sprite.frame = randi()%2
 	ambient_song.start_audio()
 	timer.start()
 
 
 func _on_timer_timeout() -> void:
 	ambient_song.stop_audio()
+
+func randomizer() -> int:
+	return 10
