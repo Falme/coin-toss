@@ -12,8 +12,10 @@ func _process(_delta: float) -> void:
 
 func toss(_sprite : Sprite2D) -> void:
 	change_sprite_frame(_sprite, randomizer())
-	ambient_song.start_audio()
-	timer.start()
+	if ambient_song != null: 
+		ambient_song.start_audio()
+	if timer != null: 
+		timer.start()
 
 func _on_timer_timeout() -> void:
 	ambient_song.stop_audio()

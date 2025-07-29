@@ -105,9 +105,6 @@ class TestCoinChangeSpriteFrame:
 		_sprite.free()
 
 
-
-
-
 class TestCoinToss:
 	extends GutTest
 
@@ -122,5 +119,16 @@ class TestCoinToss:
 	func test_toss_method_exists():
 		assert_has_method(_coin, "toss", "toss method should exist")
 	
-	func test_toss_expect_null_sprite():
-		pending("toss method is not ready for testing yet")
+	func test_change_toss_side_randomly():
+		var _sprite : Sprite2D = Sprite2D.new()
+		var _values = {}
+		_sprite.vframes = 2
+		for n in 50:
+			_coin.toss(_sprite)
+			if not _values.has(_sprite.frame):
+				_values[_sprite.frame] = 0
+			_values[_sprite.frame] += 1
+		assert_gt(_values[0], 0, "Should have return at least one '0' times")
+		assert_gt(_values[1], 0, "Should have return at least one '1' times")
+		_sprite.free()
+
