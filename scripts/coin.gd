@@ -8,17 +8,19 @@ extends Node2D
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("Action"):
-		toss(coin_sprite)
+		toss()
 
-func toss(_sprite : Sprite2D) -> void:
-	change_sprite_frame(_sprite, randomizer())
+func toss() -> void:
+
 	if ambient_song != null: 
 		ambient_song.start_audio()
+
 	if timer != null: 
 		timer.start()
 
 func _on_timer_timeout() -> void:
 	ambient_song.stop_audio()
+	change_sprite_frame(coin_sprite, randomizer())
 
 func change_sprite_frame(_sprite : Sprite2D, _frame : int) -> bool:
 	if _sprite == null:
