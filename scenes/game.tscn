@@ -1,16 +1,20 @@
-[gd_scene load_steps=4 format=3 uid="uid://w4fa817y2c83"]
+[gd_scene load_steps=5 format=3 uid="uid://w4fa817y2c83"]
 
 [ext_resource type="PackedScene" uid="uid://w74qcxycwm7q" path="res://prefabs/background.tscn" id="1_d7rhp"]
 [ext_resource type="PackedScene" uid="uid://c7vg7ojhfi65i" path="res://prefabs/coin.tscn" id="2_ewqpg"]
 [ext_resource type="PackedScene" uid="uid://dujlfvd2s7000" path="res://prefabs/ambient_song.tscn" id="3_ci62j"]
+[ext_resource type="PackedScene" uid="uid://ckkkam5e3om7d" path="res://prefabs/flip_animation.tscn" id="4_ahrp1"]
 
 [node name="game" type="Node2D"]
 
 [node name="Background" parent="." instance=ExtResource("1_d7rhp")]
 position = Vector2(200, 150)
 
-[node name="coin" parent="." node_paths=PackedStringArray("ambient_song") instance=ExtResource("2_ewqpg")]
+[node name="coin" parent="." node_paths=PackedStringArray("ambient_song", "flipping_animation") instance=ExtResource("2_ewqpg")]
 position = Vector2(202, 217)
 ambient_song = NodePath("../ambient_song")
+flipping_animation = NodePath("../flip_animation")
 
 [node name="ambient_song" parent="." instance=ExtResource("3_ci62j")]
+
+[node name="flip_animation" parent="." instance=ExtResource("4_ahrp1")]
