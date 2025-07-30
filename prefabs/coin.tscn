@@ -1,10 +1,50 @@
-[gd_scene load_steps=3 format=3 uid="uid://c7vg7ojhfi65i"]
+[gd_scene load_steps=8 format=3 uid="uid://c7vg7ojhfi65i"]
 
 [ext_resource type="Texture2D" uid="uid://cxhe6gv7wookc" path="res://sprites/coin-frames.png" id="1_audmh"]
 [ext_resource type="Script" path="res://scripts/coin.gd" id="1_qy8xv"]
+[ext_resource type="Texture2D" uid="uid://dv8gyhs83m5uy" path="res://sprites/click.png" id="3_425cv"]
+[ext_resource type="Script" path="res://scripts/click.gd" id="3_kkt0v"]
 
-[node name="coin" type="Node2D"]
+[sub_resource type="Animation" id="Animation_bpwx4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("click_sprite:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.0333333),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_yy3f6"]
+resource_name = "click"
+length = 0.133337
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("click_sprite:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0333333, 0.133333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5sy2f"]
+_data = {
+"RESET": SubResource("Animation_bpwx4"),
+"click": SubResource("Animation_yy3f6")
+}
+
+[node name="coin" type="Node2D" node_paths=PackedStringArray("click")]
 script = ExtResource("1_qy8xv")
+click = NodePath("click")
 
 [node name="coin_sprite" type="Sprite2D" parent="."]
 unique_name_in_owner = true
@@ -15,5 +55,19 @@ vframes = 2
 unique_name_in_owner = true
 wait_time = 1.5
 one_shot = true
+
+[node name="click" type="Node2D" parent="."]
+script = ExtResource("3_kkt0v")
+
+[node name="click_animation" type="AnimationPlayer" parent="click"]
+unique_name_in_owner = true
+libraries = {
+"": SubResource("AnimationLibrary_5sy2f")
+}
+
+[node name="click_sprite" type="Sprite2D" parent="click"]
+visible = false
+position = Vector2(122, -46)
+texture = ExtResource("3_425cv")
 
 [connection signal="timeout" from="timer" to="." method="_on_timer_timeout"]
