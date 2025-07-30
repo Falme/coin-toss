@@ -25,6 +25,7 @@ func toss() -> void:
 
 func _on_timer_timeout() -> void:
 	coin_sprite.visible = true
+	flipping_animation.play("endflip")
 	ambient_song.stop_audio()
 	click.click()
 	change_sprite_frame(coin_sprite, randomizer())
