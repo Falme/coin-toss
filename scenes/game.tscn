@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://c7vg7ojhfi65i" path="res://prefabs/coin.tscn" id="2_ewqpg"]
 [ext_resource type="PackedScene" uid="uid://dujlfvd2s7000" path="res://prefabs/ambient_song.tscn" id="3_ci62j"]
 [ext_resource type="PackedScene" uid="uid://ckkkam5e3om7d" path="res://prefabs/flip_animation.tscn" id="4_ahrp1"]
-[ext_resource type="PackedScene" uid="uid://d3qeeynnqida0" path="res://prefabs/audio_credits.tscn" id="5_8dfn2"]
+[ext_resource type="PackedScene" path="res://prefabs/audio_credits.tscn" id="5_8dfn2"]
 
 [node name="game" type="Node2D"]
 
