@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://w4fa817y2c83"]
+[gd_scene load_steps=6 format=3 uid="uid://w4fa817y2c83"]
 
 [ext_resource type="PackedScene" uid="uid://w74qcxycwm7q" path="res://prefabs/background.tscn" id="1_d7rhp"]
 [ext_resource type="PackedScene" uid="uid://c7vg7ojhfi65i" path="res://prefabs/coin.tscn" id="2_ewqpg"]
 [ext_resource type="PackedScene" uid="uid://dujlfvd2s7000" path="res://prefabs/ambient_song.tscn" id="3_ci62j"]
 [ext_resource type="PackedScene" uid="uid://ckkkam5e3om7d" path="res://prefabs/flip_animation.tscn" id="4_ahrp1"]
+[ext_resource type="PackedScene" path="res://prefabs/audio_credits.tscn" id="5_8dfn2"]
 
 [node name="game" type="Node2D"]
 
@@ -18,3 +19,16 @@ flipping_animation = NodePath("../flip_animation")
 [node name="ambient_song" parent="." instance=ExtResource("3_ci62j")]
 
 [node name="flip_animation" parent="." instance=ExtResource("4_ahrp1")]
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 400.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="audio_credits" parent="Control" instance=ExtResource("5_8dfn2")]
+layout_mode = 1

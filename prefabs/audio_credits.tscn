@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://d3qeeynnqida0"]
+
+[sub_resource type="SystemFont" id="SystemFont_uoprx"]
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_gmpnm"]
+font = SubResource("SystemFont_uoprx")
+font_size = 14
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+
+[node name="audio_credits" type="Label"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Audio - Yadu Rajiv - Mini Loops"
+label_settings = SubResource("LabelSettings_gmpnm")
+horizontal_alignment = 1
+vertical_alignment = 2
