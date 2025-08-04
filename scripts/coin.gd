@@ -1,6 +1,7 @@
 class_name Coin
 extends Node2D
 
+@onready var coin_base : Sprite2D = %coin_base
 @onready var coin_sprite : Sprite2D = %coin_sprite
 @onready var timer : Timer = %timer
 
@@ -8,12 +9,19 @@ extends Node2D
 @export var ambient_song : AmbientSong
 @export var flipping_animation : AnimationPlayer
 
+var can_toss : bool = true
+
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("Action"):
 		toss()
 
 func toss() -> void:
+	if not can_toss:
+		return
+
+	can_toss = false
 	coin_sprite.visible = false
+	coin_base.visible = false
 	flipping_animation.play("flipping")
 
 	if ambient_song != null: 
@@ -25,10 +33,12 @@ func toss() -> void:
 
 func _on_timer_timeout() -> void:
 	coin_sprite.visible = true
+	coin_base.visible = true
 	flipping_animation.play("endflip")
 	ambient_song.stop_audio()
 	click.click()
 	change_sprite_frame(coin_sprite, randomizer())
+	can_toss = true
 
 func change_sprite_frame(_sprite : Sprite2D, _frame : int) -> bool:
 	if _sprite == null:
