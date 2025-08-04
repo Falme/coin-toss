@@ -1,9 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://c7vg7ojhfi65i"]
+[gd_scene load_steps=10 format=3 uid="uid://c7vg7ojhfi65i"]
 
 [ext_resource type="Texture2D" uid="uid://cxhe6gv7wookc" path="res://sprites/coin-frames.png" id="1_audmh"]
 [ext_resource type="Script" path="res://scripts/coin.gd" id="1_qy8xv"]
+[ext_resource type="Texture2D" uid="uid://d36kjeqg5moyl" path="res://sprites/coin-base.png" id="2_p73tj"]
 [ext_resource type="Texture2D" uid="uid://dv8gyhs83m5uy" path="res://sprites/click.png" id="3_425cv"]
 [ext_resource type="Script" path="res://scripts/click.gd" id="3_kkt0v"]
+[ext_resource type="PackedScene" uid="uid://ckkkam5e3om7d" path="res://prefabs/flip_animation.tscn" id="4_nctav"]
 
 [sub_resource type="Animation" id="Animation_bpwx4"]
 length = 0.001
@@ -42,19 +44,29 @@ _data = {
 "click": SubResource("Animation_yy3f6")
 }
 
-[node name="coin" type="Node2D" node_paths=PackedStringArray("click")]
+[node name="coin" type="Node2D" node_paths=PackedStringArray("click", "flipping_animation")]
 script = ExtResource("1_qy8xv")
 click = NodePath("click")
+flipping_animation = NodePath("flip_animation/flip_animation")
+
+[node name="coin_base" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+texture = ExtResource("2_p73tj")
 
 [node name="coin_sprite" type="Sprite2D" parent="."]
 unique_name_in_owner = true
+position = Vector2(12, -14)
 texture = ExtResource("1_audmh")
 vframes = 2
+frame = 1
 
 [node name="timer" type="Timer" parent="."]
 unique_name_in_owner = true
 wait_time = 1.5
 one_shot = true
+
+[node name="flip_animation" parent="." instance=ExtResource("4_nctav")]
+position = Vector2(6, -123)
 
 [node name="click" type="Node2D" parent="."]
 script = ExtResource("3_kkt0v")
@@ -71,3 +83,5 @@ position = Vector2(122, -46)
 texture = ExtResource("3_425cv")
 
 [connection signal="timeout" from="timer" to="." method="_on_timer_timeout"]
+
+[editable path="flip_animation"]
